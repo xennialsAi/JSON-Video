@@ -36,21 +36,50 @@ import {
   Minimize2,
   Play,
   Dices,
-  Wand2
+  Wand2,
+  Flame,
+  Activity,
+  Star,
+  MapPin,
+  Headphones,
+  Music,
+  Radio,
+  Mic,
+  Speaker,
+  Video
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { Player } from '@remotion/player';
-import { HelloWorld } from '@/remotion/HelloWorld';
+import { VideoAd } from '@/remotion/VideoAd';
+import Image from 'next/image';
 
 const VISUAL_STYLES = [
-  { id: 'cyberpunk', name: 'Cyberpunk', description: 'Neon lights, rainy streets, high-tech low-life, cinematic teal and orange.', icon: Zap, color: '#00F0FF' },
-  { id: 'renaissance', name: 'Renaissance', description: 'Chiaroscuro lighting, oil painting texture, dramatic shadows, classical composition.', icon: Palette, color: '#FFD700' },
-  { id: 'macro', name: 'Macro Tech', description: 'Extreme close-up, shallow depth of field, metallic textures, circuit boards, industrial.', icon: Cpu, color: '#00FF41' },
-  { id: 'ghibli', name: 'Studio Ghibli', description: 'Hand-drawn anime style, lush landscapes, soft lighting, whimsical atmosphere.', icon: Cloud, color: '#87CEEB' },
-  { id: 'editorial', name: 'Editorial', description: 'High-fashion photography, stark lighting, minimalist background, sharp focus.', icon: Camera, color: '#FFFFFF' },
-  { id: 'isometric', name: 'Isometric 3D', description: 'Clean 3D render, soft shadows, clay-like materials, 45 degree top-down view.', icon: Box, color: '#FF6B6B' },
+  { id: 'streetwear_lookbook', name: 'Streetwear Lookbook', description: 'High-fashion streetwear photography, gritty urban backdrops, stark flash lighting, hypebeast culture.', icon: Camera, color: '#FF3366' },
+  { id: 'graffiti_art', name: 'Graffiti Art', description: 'Vibrant spray paint textures, wildstyle lettering, brick wall canvas, bold outlines, street culture.', icon: Palette, color: '#00FF41' },
+  { id: 'neon_city_nights', name: 'Neon City Nights', description: 'Cyberpunk-adjacent, glowing neon signs, wet asphalt reflections, late-night bodega vibes.', icon: Zap, color: '#00F0FF' },
+  { id: 'boom_bap_era', name: 'Boom Bap Era', description: '90s hip-hop aesthetic, film grain, vintage MPC samplers, boomboxes, golden era nostalgia.', icon: Radio, color: '#FFD700' },
+  { id: 'trap_aesthetic', name: 'Trap Aesthetic', description: 'Dark, moody lighting, purple and red hues, luxury cars, heavy bass visualizer vibes.', icon: Flame, color: '#8A2BE2' },
+  { id: 'sneakerhead', name: 'Sneakerhead Culture', description: 'Macro shots of premium sneakers, pristine lighting, hype culture, sneaker boxes, fresh kicks.', icon: Box, color: '#FF6B6B' },
+  { id: 'concrete_jungle', name: 'Concrete Jungle', description: 'Brutalist architecture, towering skyscrapers, concrete textures, urban exploration, scale and depth.', icon: Layers, color: '#A9A9A9' },
+  { id: 'cyber_drill', name: 'Cyber-Drill', description: 'Futuristic UK drill aesthetic, metallic masks, hyper-kinetic motion blur, dark and aggressive.', icon: Activity, color: '#1E90FF' },
+  { id: 'y2k_urban', name: 'Y2K Urban', description: 'Early 2000s R&B music video style, fisheye lens, shiny suits, flip phones, bling era.', icon: Star, color: '#FF1493' },
+  { id: 'vintage_block_party', name: 'Vintage Block Party', description: '70s/80s Bronx block party, turntables, breakdancing circles, warm summer lighting, community.', icon: Music, color: '#FF8C00' },
+  { id: 'skater_punk', name: 'Skater Punk', description: 'Fisheye lens, action shots, skateparks, grunge textures, rebellious energy, DIY zine style.', icon: Activity, color: '#32CD32' },
+  { id: 'lowrider_culture', name: 'Lowrider Culture', description: 'Chicano art influence, candy paint cars, hydraulics, intricate pinstriping, West Coast vibes.', icon: Star, color: '#FF4500' },
+  { id: 'afro_futurism', name: 'Afro-Futurism', description: 'African diaspora culture mixed with advanced technology, vibrant patterns, sci-fi elements.', icon: Sparkles, color: '#FFD700' },
+  { id: 'grime_scene', name: 'Grime Scene', description: 'London pirate radio aesthetic, tracksuits, raw and unfiltered, pirate radio towers, gritty.', icon: Mic, color: '#000000' },
+  { id: 'bodega_nights', name: 'Bodega Nights', description: 'Corner store aesthetics, fluorescent lights, packed shelves, neighborhood hub, authentic city life.', icon: MapPin, color: '#FFFF00' },
+  { id: 'subway_tales', name: 'Subway Tales', description: 'Underground transit, motion blur of trains, tiled walls, graffiti tags, urban commute.', icon: Layers, color: '#4682B4' },
+  { id: 'urban_decay', name: 'Urban Decay', description: 'Abandoned buildings, nature reclaiming the city, rust, peeling paint, post-industrial beauty.', icon: Cloud, color: '#8B4513' },
+  { id: 'high_fashion_street', name: 'High Fashion Street', description: 'Luxury brands meeting street culture, runway in the alley, avant-garde silhouettes.', icon: Camera, color: '#FFFFFF' },
+  { id: 'lofi_hiphop', name: 'Lo-Fi Hip Hop', description: 'Anime-inspired, cozy room, rainy window, studying, chill beats, pastel colors, nostalgic.', icon: Headphones, color: '#FFB6C1' },
+  { id: 'dj_booth', name: 'DJ Booth', description: 'Club lighting, turntables, mixers, lasers, crowd energy, electronic music culture.', icon: Speaker, color: '#FF00FF' },
+  { id: 'music_video_director', name: 'Music Video Director', description: 'Cinematic aspect ratios, anamorphic lens flares, dramatic color grading, high production value.', icon: Video, color: '#00FA9A' },
+  { id: 'street_basketball', name: 'Street Basketball', description: 'Asphalt courts, chainlink fences, dynamic action, sunset lighting, hoop dreams.', icon: Activity, color: '#FF8C00' },
+  { id: 'barbershop_talk', name: 'Barbershop Talk', description: 'Community hub, vintage chairs, mirrors, sharp fades, warm and inviting atmosphere.', icon: MapPin, color: '#8B0000' },
+  { id: 'night_drive', name: 'Night Drive', description: 'Dashboard view, city lights blurring by, synthwave vibes, late night cruising.', icon: Zap, color: '#4B0082' },
 ];
 
 const RANDOM_PROJECTS = [
@@ -73,6 +102,7 @@ const IMAGE_MODELS = [
   { id: 'black-forest-labs/FLUX.1-schnell', model_id: 'black-forest-labs/FLUX.1-schnell', name: 'FLUX.1 Schnell', backend: 'huggingface', description: 'Fastest FLUX model' },
   { id: 'black-forest-labs/FLUX.1-dev', model_id: 'black-forest-labs/FLUX.1-dev', name: 'FLUX.1 Dev', backend: 'huggingface', description: 'High quality FLUX' },
   { id: 'stabilityai/stable-diffusion-xl-base-1.0', model_id: 'stabilityai/stable-diffusion-xl-base-1.0', name: 'SDXL 1.0', backend: 'huggingface', description: 'Classic Stable Diffusion' },
+  { id: 'damo-vilab/cv_diffusion_text-to-image-synthesis_tiny', model_id: 'damo-vilab/cv_diffusion_text-to-image-synthesis_tiny', name: 'ModelScope T2I', backend: 'huggingface', description: 'ModelScope Tiny' },
 ];
 
 const SYSTEM_PROMPT = `You are an expert AI Prompt Engineer and Technical Art Director. Your objective is to take messy, colloquial user requests and a desired style, and transform them into a highly detailed, professional JSON prompt payload for "Nano Banana" (Google's cutting-edge image generation model).
@@ -104,6 +134,46 @@ Rules:
 - Omit fields that have no bearing on the request (e.g., "typography" if no text is requested, "appearance" if no person is described).
 
 Return your answer as a JSON array of string literals.`;
+
+const STORYBOARD_PROMPT = `You are an expert Commercial Director and Storyboard Artist. Your objective is to take a user's request for a video/ad and generate a 4-scene storyboard.
+For each scene, you must provide:
+1. "master_prompt": A highly detailed image generation prompt for the scene.
+2. "text": A short, punchy text overlay to display on top of the scene (e.g., "NEW ARRIVALS", "FEEL THE BASS").
+
+Output strictly in JSON format as an object with a "scenes" array.`;
+
+const STORYBOARD_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    scenes: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          master_prompt: { type: Type.STRING },
+          text: { type: Type.STRING }
+        }
+      }
+    }
+  }
+};
+
+const parseJSON = (text: string) => {
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    const match = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/);
+    if (match) {
+      try { return JSON.parse(match[1]); } catch (e2) {}
+    }
+    const firstBrace = text.indexOf('{');
+    const lastBrace = text.lastIndexOf('}');
+    if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+      try { return JSON.parse(text.substring(firstBrace, lastBrace + 1)); } catch (e3) {}
+    }
+    throw new Error("Failed to parse JSON from LLM output: " + text);
+  }
+};
 
 const FIELD_SELECTOR_SCHEMA = {
   type: Type.OBJECT,
@@ -290,20 +360,23 @@ type HistoryItem = {
   prompt: string;
   style?: string;
   jsonPayload: PromptPayload;
-  imageUrl: string;
+  imageUrl?: string;
+  videoScenes?: { imageUrl: string; text: string }[];
   timestamp: number;
 };
 
 type Message = {
   id: string;
   role: 'user' | 'assistant';
-  type: 'text' | 'generation' | 'error';
+  type: 'text' | 'generation' | 'error' | 'video';
   content: string;
   media?: { data: string; mimeType: string }[];
   status?: 'prompting' | 'imaging' | 'complete' | 'error';
   jsonPayload?: PromptPayload;
   imageUrl?: string;
+  videoScenes?: { imageUrl: string; text: string }[];
   style?: string;
+  originalPrompt?: string;
 };
 
 declare global {
@@ -379,6 +452,7 @@ function MessageBubble({
   onRegenerate, 
   onCompare,
   onUpdatePayload,
+  onLoadToForm,
   imageFit
 }: { 
   msg: Message, 
@@ -386,6 +460,7 @@ function MessageBubble({
   onRegenerate?: (msg: Message) => void,
   onCompare?: (msg: Message) => void,
   onUpdatePayload?: (msgId: string, newPayload: PromptPayload) => void,
+  onLoadToForm?: (msg: Message) => void,
   imageFit?: boolean
 }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -402,7 +477,7 @@ function MessageBubble({
           {msg.media && msg.media.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-3">
               {msg.media.map((m, i) => (
-                <img key={i} src={m.data} alt="upload" className="w-24 h-24 object-cover border border-[#333]" />
+                <Image key={i} src={m.data} alt="upload" width={96} height={96} className="w-24 h-24 object-cover border border-[#333]" />
               ))}
             </div>
           )}
@@ -426,6 +501,73 @@ function MessageBubble({
     );
   }
 
+  if (msg.type === 'video') {
+    return (
+      <motion.div 
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex justify-start mb-6"
+      >
+        <div className="max-w-[90%] w-full">
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2 text-[#FFCC00] text-xs uppercase tracking-widest font-mono">
+              <Video className="w-4 h-4" />
+              <span>STORYBOARD & VIDEO</span>
+            </div>
+          </div>
+          
+          <div className="bg-[#0A0A0A] border-2 border-[#333] overflow-hidden shadow-xl inline-block w-full">
+            {msg.status === 'prompting' && (
+              <div className="p-8 flex flex-col items-center justify-center text-[#888] gap-4">
+                <Loader2 className="w-6 h-6 animate-spin text-[#FFCC00]" />
+                <span className="text-sm font-mono animate-pulse uppercase tracking-widest text-[#FFCC00]">Writing Storyboard...</span>
+              </div>
+            )}
+            
+            {msg.status === 'imaging' && (
+              <div className="p-8 flex flex-col items-center justify-center text-[#888] gap-4">
+                <Loader2 className="w-8 h-8 animate-spin text-[#FFCC00]" />
+                <span className="text-sm font-mono animate-pulse uppercase tracking-widest text-[#FFCC00]">{msg.content}</span>
+              </div>
+            )}
+
+            {msg.status === 'complete' && msg.videoScenes && (
+              <div className="flex flex-col">
+                <div className="relative group bg-[#111] flex justify-center border-b-2 border-[#333]">
+                  <Player
+                    component={VideoAd as any}
+                    inputProps={{ scenes: msg.videoScenes }}
+                    durationInFrames={msg.videoScenes.length * 90}
+                    fps={30}
+                    compositionWidth={1280}
+                    compositionHeight={720}
+                    style={{ width: '100%', aspectRatio: '16/9' }}
+                    controls
+                    autoPlay
+                    loop
+                  />
+                </div>
+                <div className="p-4 bg-[#0A0A0A]">
+                  <h4 className="text-[10px] font-mono uppercase tracking-widest text-[#555] mb-2">Storyboard Scenes</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    {msg.videoScenes.map((scene, i) => (
+                      <div key={i} className="border border-[#333] p-2 flex gap-2">
+                        <Image src={scene.imageUrl} alt={`Scene ${i+1}`} width={64} height={64} className="w-16 h-16 object-cover" />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-[10px] font-mono text-[#FFCC00] truncate">&quot;{scene.text}&quot;</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </motion.div>
+    );
+  }
+
   if (msg.type === 'generation') {
     return (
       <motion.div 
@@ -441,6 +583,13 @@ function MessageBubble({
             </div>
             {msg.status === 'complete' && (
               <div className="flex items-center gap-3">
+                <button 
+                  onClick={() => onLoadToForm?.(msg)}
+                  className="text-[10px] font-mono text-[#555] hover:text-[#FFCC00] flex items-center gap-1 uppercase tracking-widest transition-colors"
+                >
+                  <Copy className="w-3 h-3" />
+                  Load to Form
+                </button>
                 <button 
                   onClick={() => onCompare?.(msg)}
                   className="text-[10px] font-mono text-[#555] hover:text-[#FFCC00] flex items-center gap-1 uppercase tracking-widest transition-colors"
@@ -477,7 +626,7 @@ function MessageBubble({
             {msg.status === 'complete' && msg.imageUrl && (
               <div className="flex flex-col">
                 <div className="relative group bg-[#111] flex justify-center border-b-2 border-[#333] cursor-pointer" onClick={() => onImageClick?.(msg.imageUrl!)}>
-                  <img src={msg.imageUrl} alt="Generated" className={`h-auto object-contain transition-all duration-500 ${imageFit ? 'w-full' : 'w-full max-w-2xl'}`} />
+                  <Image src={msg.imageUrl} alt="Generated" width={1024} height={1024} className={`h-auto object-contain transition-all duration-500 ${imageFit ? 'w-full' : 'w-full max-w-2xl'}`} />
                   <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                     <a 
                       href={msg.imageUrl} 
@@ -592,7 +741,9 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
   const [showStyles, setShowStyles] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [showHistory, setShowHistory] = useState(false);
+  const [appMode, setAppMode] = useState<'image' | 'video'>('image');
   const [generationEngine, setGenerationEngine] = useState<'gemini' | 'huggingface'>('gemini');
+  const [promptEngine, setPromptEngine] = useState<'gemini' | 'llama'>('gemini');
   const [selectedModel, setSelectedModel] = useState(IMAGE_MODELS[0].id);
   const [isHfKeyMissing, setIsHfKeyMissing] = useState(false);
   const [isEnhancing, setIsEnhancing] = useState(false);
@@ -641,6 +792,29 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
     setTimeout(() => setIsZoomed(false), 300);
   };
 
+  const handleLoadToForm = (msg: Message) => {
+    if (msg.originalPrompt) {
+      setInput(msg.originalPrompt);
+    } else if (msg.jsonPayload?.master_prompt) {
+      setInput(msg.jsonPayload.master_prompt);
+    }
+    
+    if (msg.style) {
+      setSelectedStyle(msg.style);
+    } else {
+      setSelectedStyle(null);
+    }
+    
+    // Trigger height adjustment for textarea
+    setTimeout(() => {
+      const textarea = document.querySelector('textarea');
+      if (textarea) {
+        textarea.style.height = 'auto';
+        textarea.style.height = `${Math.min(textarea.scrollHeight, 128)}px`;
+      }
+    }, 0);
+  };
+
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -679,29 +853,46 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
     
     setIsEnhancing(true);
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.NEXT_PUBLIC_GEMINI_API_KEY });
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.1-pro-preview',
-        contents: {
-          parts: [{ text: `Refine and enhance this image generation prompt to be more descriptive, artistic, and professional. Keep it concise but powerful. Output ONLY the enhanced prompt text: ${input}` }]
-        },
-        config: {
-          temperature: 0.8,
-        }
-      });
-      
-      const enhanced = response.text?.trim();
-      if (enhanced) {
-        setInput(enhanced);
-        // Trigger height adjustment
-        setTimeout(() => {
-          const textarea = document.querySelector('textarea');
-          if (textarea) {
-            textarea.style.height = 'auto';
-            textarea.style.height = `${Math.min(textarea.scrollHeight, 128)}px`;
+      if (promptEngine === 'gemini') {
+        const ai = new GoogleGenAI({ apiKey: process.env.NEXT_PUBLIC_GEMINI_API_KEY });
+        const response = await ai.models.generateContent({
+          model: 'gemini-3.1-pro-preview',
+          contents: {
+            parts: [{ text: `Refine and enhance this image generation prompt to be more descriptive, artistic, and professional. Keep it concise but powerful. Output ONLY the enhanced prompt text: ${input}` }]
+          },
+          config: {
+            temperature: 0.8,
           }
-        }, 0);
+        });
+        
+        const enhanced = response.text?.trim();
+        if (enhanced) {
+          setInput(enhanced);
+        }
+      } else {
+        const response = await fetch('/api/expand-prompt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            prompt: `Refine and enhance this image generation prompt to be more descriptive, artistic, and professional. Keep it concise but powerful. Output ONLY the enhanced prompt text: ${input}`,
+            systemPrompt: "You are an expert prompt engineer. Output only the enhanced prompt."
+          })
+        });
+        
+        if (response.ok) {
+          const data = await response.json();
+          if (data.text) setInput(data.text.trim());
+        }
       }
+      
+      // Trigger height adjustment
+      setTimeout(() => {
+        const textarea = document.querySelector('textarea');
+        if (textarea) {
+          textarea.style.height = 'auto';
+          textarea.style.height = `${Math.min(textarea.scrollHeight, 128)}px`;
+        }
+      }, 0);
     } catch (error) {
       console.error("Enhancement error:", error);
     } finally {
@@ -824,7 +1015,7 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
         });
         const data = await response.json();
         if (data.error) throw new Error(data.error);
-        payload = JSON.parse(data.text);
+        payload = parseJSON(data.text);
       }
 
       setMessages(prev => prev.map(m => 
@@ -926,13 +1117,103 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
     setMessages(prev => [...prev, {
       id: assistantMsgId,
       role: 'assistant',
-      type: 'generation',
+      type: appMode === 'video' ? 'video' : 'generation',
       content: '',
       status: 'prompting'
     }]);
 
-
     try {
+      if (appMode === 'video') {
+        let storyboard: any;
+        if (promptEngine === 'gemini') {
+          const ai = new GoogleGenAI({ apiKey: process.env.NEXT_PUBLIC_GEMINI_API_KEY });
+          const promptResponse = await ai.models.generateContent({
+            model: 'gemini-3.1-pro-preview',
+            contents: { parts: [{ text: `Request: ${currentInput}` }] },
+            config: {
+              systemInstruction: STORYBOARD_PROMPT,
+              responseMimeType: 'application/json',
+              responseSchema: STORYBOARD_SCHEMA,
+              temperature: 0.7,
+            }
+          });
+          let jsonStr = promptResponse.text || '{}';
+          jsonStr = jsonStr.replace(/```json/g, '').replace(/```/g, '').trim();
+          storyboard = JSON.parse(jsonStr);
+        } else {
+          const response = await fetch('/api/expand-prompt', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+              prompt: currentInput,
+              systemPrompt: STORYBOARD_PROMPT
+            })
+          });
+          const data = await response.json();
+          if (data.error) throw new Error(data.error);
+          storyboard = parseJSON(data.text);
+        }
+
+        if (!storyboard.scenes || !Array.isArray(storyboard.scenes)) {
+          throw new Error("Invalid storyboard generated.");
+        }
+
+        setMessages(prev => prev.map(msg => 
+          msg.id === assistantMsgId 
+            ? { ...msg, status: 'imaging', content: 'Generating video scenes...' }
+            : msg
+        ));
+
+        // Generate images for each scene
+        const generatedScenes: { imageUrl: string; text: string }[] = [];
+        for (const scene of storyboard.scenes) {
+          if (generationEngine === 'gemini') {
+            const ai = new GoogleGenAI({ apiKey: process.env.NEXT_PUBLIC_GEMINI_API_KEY });
+            const imageResponse = await ai.models.generateContent({
+              model: selectedModel,
+              contents: { parts: [{ text: scene.master_prompt }] },
+              config: {
+                imageConfig: {
+                  aspectRatio: currentAspectRatio,
+                  imageSize: "1K"
+                }
+              }
+            });
+            
+            let imageUrl = '';
+            for (const part of imageResponse.candidates?.[0]?.content?.parts || []) {
+              if (part.inlineData) {
+                imageUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                break;
+              }
+            }
+            if (imageUrl) {
+              generatedScenes.push({ imageUrl, text: scene.text });
+            }
+          } else {
+            const response = await fetch('/api/generate-image', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ 
+                prompt: scene.master_prompt,
+                model: selectedModel
+              })
+            });
+            const data = await response.json();
+            if (data.error) throw new Error(data.error);
+            generatedScenes.push({ imageUrl: data.imageUrl, text: scene.text });
+          }
+        }
+
+        setMessages(prev => prev.map(msg => 
+          msg.id === assistantMsgId 
+            ? { ...msg, status: 'complete', videoScenes: generatedScenes }
+            : msg
+        ));
+        setIsGeneratingPrompt(false);
+        return;
+      }
+
       let payload: PromptPayload;
 
       if (generationEngine === 'gemini') {
@@ -1014,7 +1295,20 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
         });
         const data = await response.json();
         if (data.error) throw new Error(data.error);
-        payload = JSON.parse(data.text);
+        try {
+          payload = parseJSON(data.text);
+        } catch (e) {
+          payload = {
+            image_type: "illustration",
+            overall_style: selectedStyle || "standard",
+            composition: "standard",
+            subjects: ["subject"],
+            environment: "standard",
+            lighting: "standard",
+            master_prompt: data.text,
+            negative_prompt: "blurry, low quality"
+          };
+        }
       }
 
       setMessages(prev => prev.map(msg => 
@@ -1132,16 +1426,25 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
                       setMessages(prev => [...prev, {
                         id: Date.now().toString(),
                         role: 'assistant',
-                        type: 'generation',
+                        type: item.videoScenes ? 'video' : 'generation',
                         content: '',
                         status: 'complete',
                         jsonPayload: item.jsonPayload,
                         imageUrl: item.imageUrl,
+                        videoScenes: item.videoScenes,
                         style: item.style
                       }]);
                     }}
                   >
-                    <img src={item.imageUrl} alt="History" className="w-full h-32 object-cover opacity-60 group-hover:opacity-100 transition-opacity" />
+                    {item.imageUrl ? (
+                      <Image src={item.imageUrl} alt="History" width={400} height={128} className="w-full h-32 object-cover opacity-60 group-hover:opacity-100 transition-opacity" />
+                    ) : item.videoScenes && item.videoScenes.length > 0 ? (
+                      <Image src={item.videoScenes[0].imageUrl} alt="History" width={400} height={128} className="w-full h-32 object-cover opacity-60 group-hover:opacity-100 transition-opacity" />
+                    ) : (
+                      <div className="w-full h-32 bg-[#222] flex items-center justify-center">
+                        <Video className="w-8 h-8 text-[#555]" />
+                      </div>
+                    )}
                     <div className="p-3">
                       <p className="text-[10px] font-mono text-[#FFCC00] uppercase tracking-widest mb-1 truncate">
                         {item.style || 'Custom Style'}
@@ -1290,6 +1593,7 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
                   onRegenerate={handleRegenerate}
                   onCompare={handleCompare}
                   onUpdatePayload={handleUpdatePayload}
+                  onLoadToForm={handleLoadToForm}
                   imageFit={imageFit}
                 />
               ))
@@ -1395,7 +1699,41 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
 
                     <div className="space-y-3">
                       <label className="text-[10px] font-mono uppercase tracking-widest text-[#FFCC00] block">
-                        Generation Model
+                        Prompt Engine (LLM)
+                      </label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          onClick={() => setPromptEngine('gemini')}
+                          className={`p-3 text-left border-2 transition-all group ${
+                            promptEngine === 'gemini' 
+                              ? 'bg-[#FFCC00] border-[#FFCC00] text-black' 
+                              : 'bg-[#111] border-[#333] text-[#555] hover:border-[#FFCC00]/50 hover:text-white'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="text-[10px] font-mono uppercase font-bold tracking-tighter truncate">Gemini 3.1 Pro</span>
+                          </div>
+                          <p className={`text-[9px] leading-tight ${promptEngine === 'gemini' ? 'text-black/60' : 'text-[#444]'}`}>Google&apos;s best model</p>
+                        </button>
+                        <button
+                          onClick={() => setPromptEngine('llama')}
+                          className={`p-3 text-left border-2 transition-all group ${
+                            promptEngine === 'llama' 
+                              ? 'bg-[#FFCC00] border-[#FFCC00] text-black' 
+                              : 'bg-[#111] border-[#333] text-[#555] hover:border-[#FFCC00]/50 hover:text-white'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="text-[10px] font-mono uppercase font-bold tracking-tighter truncate">Llama 3 (Free)</span>
+                          </div>
+                          <p className={`text-[9px] leading-tight ${promptEngine === 'llama' ? 'text-black/60' : 'text-[#444]'}`}>Open-source local model</p>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <label className="text-[10px] font-mono uppercase tracking-widest text-[#FFCC00] block">
+                        Image Generation Model
                       </label>
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                         {IMAGE_MODELS.map((model) => (
@@ -1438,7 +1776,7 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
               <div className="flex gap-3 mb-3 overflow-x-auto pb-2">
                 {media.map((m, i) => (
                   <div key={i} className="relative flex-none">
-                    <img src={m.data} alt="preview" className="w-16 h-16 object-cover border-2 border-[#FFCC00]/30" />
+                    <Image src={m.data} alt="preview" width={64} height={64} className="w-16 h-16 object-cover border-2 border-[#FFCC00]/30" />
                     <button 
                       onClick={() => removeMedia(i)}
                       className="absolute -top-2 -right-2 w-5 h-5 bg-[#FFCC00] hover:bg-white text-black flex items-center justify-center transition-colors cursor-pointer shadow-[0_0_10px_rgba(255,204,0,0.5)]"
@@ -1450,6 +1788,34 @@ function ChatInterface({ onResetKey }: { onResetKey: () => void }) {
               </div>
             )}
             
+            {/* App Mode Toggle */}
+            <div className="flex justify-center mb-4">
+              <div className="bg-[#0A0A0A] border-2 border-[#333] p-1 flex items-center gap-1">
+                <button
+                  onClick={() => setAppMode('image')}
+                  className={`px-6 py-2 text-xs font-mono uppercase tracking-widest transition-colors flex items-center gap-2 ${
+                    appMode === 'image' 
+                      ? 'bg-[#FFCC00] text-black font-bold' 
+                      : 'text-[#555] hover:text-white'
+                  }`}
+                >
+                  <ImageIcon className="w-4 h-4" />
+                  Image
+                </button>
+                <button
+                  onClick={() => setAppMode('video')}
+                  className={`px-6 py-2 text-xs font-mono uppercase tracking-widest transition-colors flex items-center gap-2 ${
+                    appMode === 'video' 
+                      ? 'bg-[#FFCC00] text-black font-bold' 
+                      : 'text-[#555] hover:text-white'
+                  }`}
+                >
+                  <Video className="w-4 h-4" />
+                  Video
+                </button>
+              </div>
+            </div>
+
             <form onSubmit={handleSubmit} className="relative flex items-end gap-2 bg-[#0A0A0A] border-2 border-[#FFCC00]/20 p-2 focus-within:border-[#FFCC00] transition-all shadow-[0_0_30px_rgba(0,0,0,0.8)]">
               <input
                 type="file"

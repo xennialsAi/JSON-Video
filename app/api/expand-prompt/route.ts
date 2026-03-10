@@ -2,26 +2,24 @@ import { NextResponse } from 'next/server';
 
 export async function POST(req: Request) {
   try {
-    const { prompt, systemPrompt, model = "mistralai/Mistral-7B-Instruct-v0.3" } = await req.json();
+    const { prompt, systemPrompt, model = "meta-llama/Meta-Llama-3-8B-Instruct" } = await req.json();
     const apiKey = process.env.HUGGINGFACE_API_KEY;
 
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "HUGGINGFACE_API_KEY is not configured in environment variables." },
-        { status: 500 }
-      );
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    
+    if (apiKey) {
+      headers["Authorization"] = `Bearer ${apiKey}`;
     }
 
-    // Format for Mistral Instruct
-    const fullPrompt = `<s>[INST] ${systemPrompt}\n\nUser Request: ${prompt} [/INST]`;
+    // Format for Llama 3 Instruct
+    const fullPrompt = `<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n${systemPrompt}<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n${prompt}<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n`;
 
     const response = await fetch(
       `https://api-inference.huggingface.co/models/${model}`,
       {
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
+        headers,
         method: "POST",
         body: JSON.stringify({
           inputs: fullPrompt,
@@ -36,6 +34,9 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       const error = await response.text();
+      if (response.status === 429) {
+        return NextResponse.json({ error: "Hugging Face rate limit reached. Please try again later or use Gemini." }, { status: 429 });
+      }
       return NextResponse.json({ error: `Hugging Face API error: ${error}` }, { status: response.status });
     }
 

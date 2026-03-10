@@ -2,7 +2,7 @@ import React from 'react';
 // @ts-ignore
 import { Composition } from 'remotion';
 import { MyComposition } from './Composition';
-import { HelloWorld, myCompSchema } from './HelloWorld';
+import { VideoAd } from './VideoAd';
 
 export const RemotionRoot = () => {
   return (
@@ -19,18 +19,17 @@ export const RemotionRoot = () => {
         }}
       />
       <Composition
-        id="HelloWorld"
-        component={HelloWorld}
-        durationInFrames={150}
+        id="VideoAd"
+        component={VideoAd as any}
+        durationInFrames={300}
         fps={30}
-        width={1920}
-        height={1080}
-        schema={myCompSchema}
+        width={1280}
+        height={720}
         defaultProps={{
-          titleText: "Welcome to Remotion",
-          titleColor: "#000000",
-          logoColor1: "#91EAE4",
-          logoColor2: "#86A8E7",
+          scenes: [
+            { imageUrl: 'https://picsum.photos/seed/1/1280/720', text: 'Scene 1' },
+            { imageUrl: 'https://picsum.photos/seed/2/1280/720', text: 'Scene 2' }
+          ]
         }}
       />
     </>

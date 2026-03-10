@@ -11,11 +11,12 @@ export async function POST(req: Request) {
     } = await req.json();
     const apiKey = process.env.HUGGINGFACE_API_KEY;
 
-    if (!apiKey) {
-      return NextResponse.json(
-        { error: "HUGGINGFACE_API_KEY is not configured in environment variables." },
-        { status: 500 }
-      );
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    
+    if (apiKey) {
+      headers["Authorization"] = `Bearer ${apiKey}`;
     }
 
     const body: any = { inputs: prompt };
@@ -29,10 +30,7 @@ export async function POST(req: Request) {
     const response = await fetch(
       `https://api-inference.huggingface.co/models/${model}`,
       {
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
+        headers,
         method: "POST",
         body: JSON.stringify(body),
       }
@@ -40,6 +38,9 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       const error = await response.text();
+      if (response.status === 429) {
+        return NextResponse.json({ error: "Hugging Face rate limit reached. Please try again later or use Gemini." }, { status: 429 });
+      }
       return NextResponse.json({ error: `Hugging Face API error: ${error}` }, { status: response.status });
     }
 
